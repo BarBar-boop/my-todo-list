@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EEAEEE">
+  <meta name="description" content="Osobní seznam úkolů – jednoduše, přehledně a offline.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>My Todo List</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MŮJ MALÝ PLÁNOVAČ</p>
+        <h1>My Todo List <span aria-hidden="true">♡</span></h1>
+        <p class="date-line" id="todayLabel"></p>
+      </div>
+      <div class="flower" aria-hidden="true">✿</div>
+    </header>
+
+    <section class="stats" aria-label="Denní statistika">
+      <div class="stat-card">
+        <span class="stat-number" id="doneToday">0</span>
+        <span class="stat-caption">Hotovo dnes</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="openCount">0</span>
+        <span class="stat-caption">Čeká na mě</span>
+      </div>
+      <div class="progress-card">
+        <div class="progress-heading"><span>Dnešní pokrok</span><strong id="progressText">0 %</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </section>
+
+    <section class="composer panel" aria-labelledby="formHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">NOVÝ PLÁN</p><h2 id="formHeading">Přidat úkol</h2></div>
+        <span class="heading-heart" aria-hidden="true">♡</span>
+      </div>
+      <form id="taskForm">
+        <label for="taskTitle">Co potřebuješ udělat? <span class="required">*</span></label>
+        <input id="taskTitle" name="title" maxlength="100" placeholder="Např. Nakoupit, zavolat…" required>
+        <label for="taskDescription">Poznámka <span class="optional">(nepovinné)</span></label>
+        <textarea id="taskDescription" name="description" rows="2" maxlength="500" placeholder="Podrobnosti k úkolu…"></textarea>
+        <label for="taskDeadline">Termín dokončení <span class="optional">(nepovinný)</span></label>
+        <input id="taskDeadline" name="deadline" type="datetime-local">
+        <div class="form-actions">
+          <button class="primary-button" type="submit" id="submitButton">＋ Přidat úkol</button>
+          <button class="text-button hidden" type="button" id="cancelEdit">Zrušit úpravu</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="task-section">
+      <div class="list-heading">
+        <div><p class="eyebrow">TVŮJ SEZNAM</p><h2>Moje úkoly</h2></div>
+        <span class="total-pill" id="totalCount">0 úkolů</span>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrovat úkoly">
+        <button class="filter-button active" data-filter="all" type="button">Vše</button>
+        <button class="filter-button" data-filter="open" type="button">Aktivní</button>
+        <button class="filter-button" data-filter="done" type="button">Hotové</button>
+      </div>
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state">
+        <span aria-hidden="true">🌷</span>
+        <h3>Zatím tu nic není</h3>
+        <p>Přidej svůj první úkol a udělej si v plánech jasno.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Malými kroky k velkým věcem <span aria-hidden="true">♡</span></p>
+      <div class="data-tools">
+        <button type="button" class="text-button" id="exportButton">Exportovat zálohu</button>
+        <label class="import-label" for="importFile">Obnovit ze zálohy</label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <p class="privacy-note">Tvoje úkoly zůstávají uložené v tomto zařízení.</p>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
