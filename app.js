@@ -111,6 +111,7 @@
     const card = control.closest('[data-id]'); if (!card) return;
     const task = tasks.find(t => t.id === card.dataset.id); if (!task) return;
     const action = control.dataset.action;
+    if (action === 'toggle') return;
     if (action === 'expand') task.expanded = !task.expanded;
     if (action === 'edit') {
       editingId = task.id; titleInput.value = task.title; descriptionInput.value = task.description || ''; deadlineInput.value = task.deadline || '';
