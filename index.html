@@ -46,8 +46,18 @@
         <input id="taskTitle" name="title" maxlength="100" placeholder="Např. Nakoupit, zavolat…" required>
         <label for="taskDescription">Poznámka <span class="optional">(nepovinné)</span></label>
         <textarea id="taskDescription" name="description" rows="2" maxlength="500" placeholder="Podrobnosti k úkolu…"></textarea>
+        <label for="taskPriority">Priorita úkolu</label>
+        <select id="taskPriority" name="priority">
+          <option value="low">Nízká</option>
+          <option value="normal" selected>Normální</option>
+          <option value="high">Vysoká</option>
+          <option value="urgent">Urgentní</option>
+        </select>
         <label for="taskDeadline">Termín dokončení <span class="optional">(nepovinný)</span></label>
         <input id="taskDeadline" name="deadline" type="datetime-local">
+        <label for="taskReminder">Připomenout <span class="optional">(nepovinné)</span></label>
+        <input id="taskReminder" name="reminder" type="datetime-local">
+        <p class="helper-note">Připomenutí se zobrazí, když bude aplikace otevřená. iPhone nemusí webovou aplikaci upozornit, když je zavřená.</p>
         <div class="form-actions">
           <button class="primary-button" type="submit" id="submitButton">＋ Přidat úkol</button>
           <button class="text-button hidden" type="button" id="cancelEdit">Zrušit úpravu</button>
@@ -76,6 +86,7 @@
     <footer class="footer">
       <p>Malými kroky k velkým věcem <span aria-hidden="true">♡</span></p>
       <div class="data-tools">
+        <button type="button" class="text-button" id="enableNotifications">Povolit upozornění</button>
         <button type="button" class="text-button" id="exportButton">Exportovat zálohu</button>
         <label class="import-label" for="importFile">Obnovit ze zálohy</label>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
